@@ -269,7 +269,7 @@ class TestDataIntegrity(unittest.TestCase):
         self.assertIn("Perplexity", content)
 
     def test_meetings_data_in_app(self):
-        """Valida o cronograma oficial em MEETINGS_DATA em app.py para os Módulos 3, 4 e 5."""
+        """Valida o cronograma oficial em MEETINGS_DATA em app.py para os Módulos 3 a 7."""
         import app
         m3 = app.MEETINGS_DATA.get(3)
         self.assertIsNotNone(m3)
@@ -289,6 +289,16 @@ class TestDataIntegrity(unittest.TestCase):
         self.assertTrue(m5.get('isReady'))
         self.assertIn("Ferramentas de IA na Prática", m5.get('title'))
         self.assertEqual(m5.get('statusBadge'), "🟢 Cockpit Liberado")
+
+        m6 = app.MEETINGS_DATA.get(6)
+        self.assertIsNotNone(m6)
+        self.assertEqual(m6.get('date'), "04/12")
+        self.assertIn("(04/12)", m6.get('title'))
+
+        m7 = app.MEETINGS_DATA.get(7)
+        self.assertIsNotNone(m7)
+        self.assertEqual(m7.get('date'), "11/12")
+        self.assertIn("(11/12)", m7.get('title'))
 
     def test_modulo3_inaccessible_redirect(self):
         """Valida que acessar diretamente as rotas do Módulo 3 redireciona para o dashboard."""

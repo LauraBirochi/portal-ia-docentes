@@ -55,12 +55,12 @@ export const slidesComNotas = [
       { data: "06/11", num: "3", tema: "Aula Privada com Aluno", status: "Planejado" },
       { data: "13/11", num: "4", tema: "ChatGPT na Prática", status: "Planejado" },
       { data: "27/11", num: "5", tema: "Ferramentas de IA", status: "Planejado" },
-      { data: "27/11", num: "6", tema: "Refinamento & Uso Responsável", status: "Planejado" },
-      { data: "04/12", num: "7", tema: "Fechamento & Avaliação Final", status: "Encerramento" }
+      { data: "04/12", num: "6", tema: "Refinamento & Uso Responsável", status: "Planejado" },
+      { data: "11/12", num: "7", tema: "Fechamento & Avaliação Final", status: "Encerramento" }
     ],
     notasProfessora: {
-      objetivoSlide: "Dar previsibilidade temporal à turma e reforçar o compromisso de presença até 04 de dezembro para a certificação de 32h.",
-      oQueFalar: "Aponte as datas no telão: 'Hoje é nosso ponto de partida (09/10). Nosso próximo encontro será em 30/10 e seguiremos semanalmente em novembro até o fechamento em 04 de dezembro. Marquem essas datas na agenda: a certificação de 32 horas depende da presença nos encontros presenciais e das práticas.'",
+      objetivoSlide: "Dar previsibilidade temporal à turma e reforçar o compromisso de presença até 11 de dezembro para a certificação de 32h.",
+      oQueFalar: "Aponte as datas no telão: 'Hoje é nosso ponto de partida (09/10). Nosso próximo encontro será em 30/10 e seguiremos semanalmente em novembro até o fechamento em 11 de dezembro. Marquem essas datas na agenda: a certificação de 32 horas depende da presença nos encontros presenciais e das práticas.'",
       tempoSugerido: "5 minutos"
     }
   },
