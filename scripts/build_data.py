@@ -138,6 +138,7 @@ if __name__ == '__main__':
             build_meeting_bundle(3)
             build_meeting_bundle(4)
             build_meeting_bundle(5)
+            build_meeting_bundle(6)
         else:
             try:
                 meeting = int(arg)
@@ -148,9 +149,10 @@ if __name__ == '__main__':
                 print(f"[ERRO] Número de encontro inválido: {err}", file=sys.stderr)
                 sys.exit(1)
     else:
-        # Padrão: compila todos os encontros disponíveis (1, 2, 3, 4 e 5)
+        # Padrão: compila todos os encontros disponíveis (1, 2, 3, 4, 5 e 6)
         build_meeting_bundle(1)
         build_meeting_bundle(2)
         build_meeting_bundle(3)
         build_meeting_bundle(4)
         build_meeting_bundle(5)
+        build_meeting_bundle(6)

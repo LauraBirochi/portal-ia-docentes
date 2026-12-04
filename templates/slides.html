@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/projector.css') }}">
 </head>
 
-<body class="meeting-{{ meeting_id or 1 }}" data-meeting="{{ meeting_id or 1 }}">
+<body class="meeting-{{ meeting_id or 1 }} theme-{{ meeting.theme or 'clean-light' }}" data-meeting="{{ meeting_id or 1 }}" data-theme="{{ meeting.theme or 'clean-light' }}">
 
   <!-- Topbar de Controles do Apresentador (CKW HUD de Palco) -->
   <header class="projector-topbar" id="projector-topbar" role="toolbar" aria-label="Controles do apresentador">

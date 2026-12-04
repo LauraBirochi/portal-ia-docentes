@@ -836,6 +836,130 @@ function initProjectorEngine() {
           </div>
         </div>
       `;
+    },
+
+    'conceito-analogia': (s) => {
+      const steps = s.comparacaoVisual || [];
+      const heroImg = s.imagem || s.imagemPrincipal || '';
+      const heroCap = s.imagemLegenda || s.legendaImagem || '';
+      return `
+        <div class="layout-conceito-analogia">
+          <div class="analogia-media-col">
+            <div class="analogia-hero-frame">
+              <img src="${heroImg}" alt="${s.imagemAlt || s.titulo || ''}" class="analogia-hero-img" />
+              ${heroCap ? `<div class="analogia-hero-caption">${heroCap}</div>` : ''}
+            </div>
+            ${steps.length ? `
+              <div class="analogia-strip-card">
+                <div class="analogia-strip-title">${s.comparacaoTitulo || 'Do organizado ao ruído'}</div>
+                <div class="analogia-strip-row">
+                  ${steps.map((st, idx) => `
+                    <div class="analogia-strip-item">
+                      <img src="${st.imagem}" alt="${st.rotulo}" class="analogia-strip-thumb" />
+                      <span class="analogia-strip-label">${st.rotulo}</span>
+                    </div>
+                    ${idx < steps.length - 1 ? '<span class="analogia-strip-arrow" aria-hidden="true">→</span>' : ''}
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+          <div class="analogia-text-col">
+            ${s.fraseCentral ? `
+              <div class="analogia-quote-card">
+                <span class="analogia-card-badge">💡 Ideia-Chave</span>
+                <p class="analogia-quote-text">${s.fraseCentral}</p>
+              </div>
+            ` : ''}
+            ${s.perguntaProvocadora ? `
+              <div class="analogia-question-card">
+                <span class="analogia-card-badge question">❓ Pergunta Provocadora</span>
+                <p class="analogia-question-text">${s.perguntaProvocadora}</p>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    },
+
+    'sequencia-visual': (s) => {
+      const etapas = s.etapas || [];
+      return `
+        <div class="layout-sequencia-visual">
+          <div class="sequencia-track">
+            ${etapas.map((et, idx) => `
+              <div class="sequencia-step-card">
+                <div class="sequencia-step-header">
+                  <span class="sequencia-step-num">${et.numero || ('0' + (idx + 1))}</span>
+                  <h4 class="sequencia-step-title">${et.titulo}</h4>
+                </div>
+                <div class="sequencia-img-wrap">
+                  <img src="${et.imagem}" alt="${et.titulo}" class="sequencia-img" />
+                </div>
+                <p class="sequencia-step-desc">${et.desc}</p>
+              </div>
+              ${idx < etapas.length - 1 ? '<div class="sequencia-arrow" aria-hidden="true">➜</div>' : ''}
+            `).join('')}
+          </div>
+          ${s.legendaFinal ? `
+            <div class="sequencia-footer-banner">
+              <span class="sequencia-footer-icon">✨</span>
+              <p>${s.legendaFinal}</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    },
+
+    'comparacao-prompt-visual': (s) => {
+      const ladoA = s.ladoA || s.promptA || {};
+      const ladoB = s.ladoB || s.promptB || {};
+      const promptAText = ladoA.prompt || ladoA.texto || '';
+      const promptBText = ladoB.prompt || ladoB.texto || '';
+      const obsA = ladoA.observacao || ladoA.obs || '';
+      const obsB = ladoB.observacao || ladoB.obs || '';
+      return `
+        <div class="layout-comp-prompt-visual">
+          <div class="comp-prompt-grid">
+            <div class="comp-prompt-card card-a">
+              <div class="comp-prompt-info">
+                <span class="comp-prompt-badge badge-a">${ladoA.rotulo || 'Prompt A'}</span>
+                <div class="comp-prompt-terminal"><code>"${promptAText}"</code></div>
+                ${obsA ? `<p class="comp-prompt-obs">${obsA}</p>` : ''}
+              </div>
+              <div class="comp-prompt-img-wrap">
+                <img src="${ladoA.imagem || ''}" alt="${ladoA.rotulo || 'Prompt A'}" class="comp-prompt-img" />
+              </div>
+            </div>
+
+            <div class="comp-prompt-card card-b">
+              <div class="comp-prompt-info">
+                <span class="comp-prompt-badge badge-b">${ladoB.rotulo || 'Prompt B'}</span>
+                <div class="comp-prompt-terminal highlight"><code>"${promptBText}"</code></div>
+                ${obsB ? `<p class="comp-prompt-obs">${obsB}</p>` : ''}
+              </div>
+              <div class="comp-prompt-img-wrap">
+                <img src="${ladoB.imagem || ''}" alt="${ladoB.rotulo || 'Prompt B'}" class="comp-prompt-img" />
+              </div>
+            </div>
+          </div>
+
+          <div class="comp-prompt-footer">
+            ${s.fraseDestaque ? `
+              <div class="comp-footer-highlight">
+                <span class="comp-footer-icon">🎯</span>
+                <p>${s.fraseDestaque}</p>
+              </div>
+            ` : ''}
+            ${s.perguntaTurma ? `
+              <div class="comp-footer-question">
+                <span class="comp-footer-q-label">💬 Para a turma:</span>
+                <p>${s.perguntaTurma}</p>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
     }
   };
 
